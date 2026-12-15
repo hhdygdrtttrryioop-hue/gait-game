@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Gait Lab Board Game – Biomechanics 2</title>
+<meta name="claude:search" content="A team board game for Biomechanics 2, pages 59-65. Teams answer multiple-choice questions on EMG, foot pressure measurement, gait lab equipment and clinical gait tests to earn points and move along a board before the timer ends. Looks like a clinical lab dashboard with footprint tokens.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e9f0f1;--card:#fff;--ink:#12292b;--mute:#52696b;--line:#c9d8da;--acc:#0b6e72;--ok:#1e8a4c;--bad:#c23b22;--cell:#f4f8f8;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1a1c;--card:#142629;--ink:#e6f1f2;--mute:#97b0b2;--line:#27484b;--acc:#4fc3c8;--ok:#58d08a;--bad:#ff8a73;--cell:#1a3236}}
+:root[data-theme="dark"]{--bg:#0c1a1c;--card:#142629;--ink:#e6f1f2;--mute:#97b0b2;--line:#27484b;--acc:#4fc3c8;--ok:#58d08a;--bad:#ff8a73;--cell:#1a3236}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif}
+main{max-width:640px;margin:0 auto;padding:16px}
+h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;margin:0}
+h1{font-size:30px;line-height:1.1;font-weight:800}
+.sub{color:var(--mute);margin:6px 0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+button{font:inherit;font-weight:700;border:0;border-radius:10px;padding:12px 16px;cursor:pointer;background:var(--acc);color:#fff;min-height:44px}
+:root:not([data-theme="light"]) button{color:#06191a}
+@media (prefers-color-scheme:light){button{color:#fff}}
+button.alt{background:transparent;color:var(--acc);border:2px solid var(--acc)}
+button:disabled{opacity:.5;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #f2a33a;outline-offset:2px}
+input,select{font:inherit;padding:11px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row input{flex:1;min-width:140px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:99px;border:2px solid;font-weight:700;margin:4px 6px 0 0}
+.dot{width:12px;height:12px;border-radius:50%;display:inline-block}
+.hud{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.timer{font-family:'Bricolage Grotesque',sans-serif;font-size:28px;font-weight:800;font-variant-numeric:tabular-nums}
+.timer.low{color:var(--bad)}
+.board{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin:10px 0}
+.cell{background:var(--cell);border:1px solid var(--line);border-radius:8px;aspect-ratio:1;font-size:11px;color:var(--mute);padding:3px;display:flex;flex-direction:column;justify-content:space-between;min-width:0}
+.cell.fin{background:var(--acc);color:#fff;font-weight:700}
+.toks{display:flex;flex-wrap:wrap;gap:2px}
+.toks i{width:13px;height:13px;border-radius:50%;border:2px solid var(--card)}
+.score{display:flex;gap:6px;flex-wrap:wrap}
+.score div{flex:1;min-width:90px;border-left:6px solid;padding:6px 10px;background:var(--cell);border-radius:6px}
+.score div.on{outline:2px solid var(--ink)}
+.score b{font-family:'Bricolage Grotesque',sans-serif;font-size:20px}
+.q{font-size:18px;font-weight:700;margin:6px 0 12px}
+.opt{display:block;width:100%;text-align:left;margin-bottom:8px;background:var(--cell);color:var(--ink)!important;border:2px solid var(--line);font-weight:600}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 20%,transparent)}
+.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 20%,transparent)}
+.msg{font-weight:700;margin:8px 0}
+.hide{display:none}
+.wave{width:100%;height:36px;margin-bottom:6px}
+</style>
+</head>
+<body>
+<main>
+<svg class="wave" viewBox="0 0 300 36" preserveAspectRatio="none" aria-hidden="true"><polyline fill="none" stroke="#0b6e72" stroke-width="2" points="0,18 30,18 36,4 42,32 48,10 54,18 100,18 106,6 112,30 118,12 124,18 170,18 176,3 182,33 188,9 194,18 240,18 246,5 252,31 258,11 264,18 300,18"/></svg>
+
+<section id="setup">
+<h1>Gait Lab Board Game</h1>
+<p class="sub">Biomechanics 2, pages 59–65. Answer correctly to earn points and move toward the finish.</p>
+<div class="card">
+<h2>Create teams</h2>
+<div class="row" style="margin-top:10px"><input id="tn" placeholder="Team name" maxlength="20" aria-label="Team name"><button id="addT">Create team</button></div>
+<div id="tl" style="margin-top:6px"></div>
+</div>
+<div class="card">
+<h2>Game duration</h2>
+<div class="row" style="margin-top:10px"><select id="dur" aria-label="Game duration"><option value="300">5 minutes</option><option value="600" selected>10 minutes</option><option value="900">15 minutes</option></select></div>
+</div>
+<div class="card"><h2>How to play</h2>
+<p class="sub" style="margin-bottom:0">Teams take turns. A correct answer gives 10 points and moves your token 1–3 cells. Reaching the finish adds 30 points. The game ends at the finish, when time runs out, or when questions are used up. Highest score wins.</p></div>
+<button id="start" disabled style="width:100%">Start game</button>
+</section>
+
+<section id="play" class="hide">
+<div class="card hud"><div><div style="color:var(--mute);font-size:13px">Time left</div><div class="timer" id="tm">10:00</div></div><div id="turn" style="font-weight:700;text-align:right"></div></div>
+<div class="card"><div class="board" id="bd"></div><div class="score" id="sc"></div></div>
+<div class="card"><div style="color:var(--mute);font-size:13px" id="qn"></div><div class="q" id="qt"></div><div id="qo"></div><div class="msg" id="fb"></div><button id="nx" class="hide">Next turn</button></div>
+</section>
+
+<section id="end" class="hide">
+<h1 id="win"></h1>
+<p class="sub" id="why"></p>
+<div class="card" id="fin"></div>
+<button id="again" style="width:100%">Play again</button>
+</section>
+</main>
+<script>
+var Q=[
+["Fine wire electrodes are used to record the activity of which muscles?","Deep muscles","Only skin-level muscles","Foot sole pressure","Oxygen consumption"],
+["Which is a disadvantage of fine wire electrodes?","Painful insertion and risk of infection","They cannot record deep muscles","They need no license","They pick up many nearby muscles"],
+["What does full-wave rectification do to the raw EMG?","Reverses negative voltages to give the absolute value","Adds a low-pass filter","Integrates the signal over contraction","Doubles the amplitude"],
+["How is the linear envelope created?","Low-pass filtering the full-wave rectified signal","Integrating for 50 ms then resetting","Inserting fine wires","Normalizing to body weight"],
+["A muscle is considered activated when activity is at least 5% of the maximum and present for how much of the gait cycle?","5%","50%","90%","100%"],
+["EMG normalization is based on what?","The maximum manual muscle test or maximum EMG during gait","The patient’s body weight","The walking speed","The shoe size"],
+["Which EMG timing deviation means action begins before the normal onset?","Premature","Prolonged","Delayed","Curtailed"],
+["Which EMG timing deviation means EMG is uninterrupted for 90% or more of the gait cycle?","Continuous","Absent","Out of phase","Delayed"],
+["An EMG value greater than the normal band is called which intensity error?","Excessive","Inadequate","Absent","Premature"],
+["Foot pressure measurement is especially valuable in which conditions?","Diabetic neuropathy and rheumatoid arthritis","Common cold and asthma","Hearing loss","Migraine"],
+["How is the glass plate examination classified?","Semi-quantitative","Fully quantitative","Invasive","Metabolic"],
+["On the Harris (Harris-Beath) mat, where is the highest ridge?","Under the lowest pressure","Under the highest pressure","Under the heel only","Under the toes only"],
+["In the pedograph, what happens as pressure on an area increases?","The area gets darker","The area gets lighter","The mat gets thinner","Nothing changes"],
+["What does a pressure sensor system such as Tekscan measure?","Vertical force beneath areas of the foot","Oxygen consumption","Muscle timing","Joint angles"],
+["What is an advantage of in-shoe devices such as Pedar?","Orthotics can be evaluated under real conditions of use","Higher resolution than fixed plates","No wires needed","Perfectly uniform sensors"],
+["Calorimetry estimates the energy used in walking by measuring which gases?","O2 consumed and CO2 produced","N2 and He","Only CO2 inhaled","Methane and O2"],
+["What is a benefit of treadmill gait analysis?","Observing gait for longer times at higher speeds","It removes the need for any sensors","It only measures horizontal force","It cannot be used with motion capture"],
+["Which system in a gait lab measures ground reaction force?","Force plates","Video system","Calorimeter","Goniometer"],
+["What does the 4-Meter Walk Test assess?","Gait speed","Gait endurance","Fear of falling","Sit-to-stand strength"],
+["What does the 6-Minute Walk Test assess?","Gait endurance","Gait speed","Dynamic balance","Fear of falling"],
+["Which test assesses functional balance and predicts fall risk?","Berg Balance Scale","6-Minute Walk Test","Modified Gait Efficacy Scale","Backward Walking"],
+["Which test assesses functional mobility?","Timed Up and Go Test","4-Meter Walk Test","Berg Balance Scale","Falls Efficacy Scale"],
+["The Walking While Talking Test assesses gait under what condition?","Divided attention","Fatigue","Uneven floors","Treadmill speed"],
+["What is a main limitation of observational gait analysis?","It is subjective and varies with observer experience","It is very expensive","It needs a large laboratory","It is invasive"]
+];
+var COL=["#1f6feb","#e4572e","#2a9d6f","#b5179e","#d98e04"],N=20;
+var $=function(i){return document.getElementById(i)};
+var teams=[],turn=0,order=[],qi=0,tl=0,iv=null,cur=null,done=false;
+function show(id){["setup","play","end"].forEach(function(s){$(s).classList.toggle("hide",s!==id)})}
+function esc(s){var d=document.createElement("div");d.textContent=s;return d.innerHTML}
+function renderTeams(){
+ $("tl").innerHTML=teams.map(function(t){return '<span class="chip" style="border-color:'+t.c+'"><span class="dot" style="background:'+t.c+'"></span>'+esc(t.n)+'</span>'}).join("");
+ $("start").disabled=teams.length<1;
+ $("addT").disabled=teams.length>=5;
+}
+$("addT").onclick=function(){
+ var v=$("tn").value.trim();if(!v||teams.length>=5)return;
+ teams.push({n:v,c:COL[teams.length],pos:0,pts:0});$("tn").value="";renderTeams();
+};
+$("tn").onkeydown=function(e){if(e.key==="Enter")$("addT").click()};
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function fmt(s){return Math.floor(s/60)+":"+("0"+(s%60)).slice(-2)}
+function cellIdx(i){var r=Math.floor(i/5),c=i%5;return r%2?r*5+(4-c):i}
+function drawBoard(){
+ var h="";
+ for(var k=0;k<N;k++){
+  var n=cellIdx(k);
+  var tk=teams.filter(function(t){return t.pos===n}).map(function(t){return '<i style="background:'+t.c+'" title="'+esc(t.n)+'"></i>'}).join("");
+  h+='<div class="cell'+(n===N-1?" fin":"")+'"><span>'+(n===0?"Start":n===N-1?"Finish":n)+'</span><span class="toks">'+tk+'</span></div>';
+ }
+ $("bd").innerHTML=h;
+ $("sc").innerHTML=teams.map(function(t,i){return '<div class="'+(i===turn?"on":"")+'" style="border-color:'+t.c+'"><span style="font-size:13px">'+esc(t.n)+'</span><br><b>'+t.pts+'</b></div>'}).join("");
+ $("turn").innerHTML='Turn: <span style="color:'+teams[turn].c+'">'+esc(teams[turn].n)+'</span>';
+}
+$("start").onclick=function(){
+ teams.forEach(function(t){t.pos=0;t.pts=0});turn=0;qi=0;done=false;
+ order=shuffle(Q.map(function(_,i){return i}));
+ tl=parseInt($("dur").value,10);$("tm").textContent=fmt(tl);$("tm").classList.remove("low");
+ show("play");nextQ();
+ clearInterval(iv);
+ iv=setInterval(function(){tl--;$("tm").textContent=fmt(Math.max(tl,0));$("tm").classList.toggle("low",tl<=30);if(tl<=0)finish("Time is up.")},1000);
+};
+function nextQ(){
+ if(qi>=order.length){finish("All questions answered.");return}
+ var q=Q[order[qi]];
+ var opts=shuffle(q.slice(2).map(function(t){return{t:t,ok:false}}).concat([{t:q[1],ok:true}]));
+ cur={opts:opts,locked:false};
+ drawBoard();
+ $("qn").textContent="Question "+(qi+1)+" of "+order.length;
+ $("qt").textContent=q[0];
+ $("fb").textContent="";$("nx").classList.add("hide");
+ $("qo").innerHTML="";
+ opts.forEach(function(o,i){
+  var b=document.createElement("button");b.className="opt";b.textContent=o.t;
+  b.onclick=function(){answer(i)};$("qo").appendChild(b);
+ });
+}
+function answer(i){
+ if(cur.locked||done)return;cur.locked=true;
+ var bs=$("qo").children,t=teams[turn];
+ for(var k=0;k<bs.length;k++){bs[k].disabled=true;if(cur.opts[k].ok)bs[k].classList.add("right")}
+ if(cur.opts[i].ok){
+  var step=1+Math.floor(Math.random()*3);
+  t.pts+=10;t.pos=Math.min(N-1,t.pos+step);
+  var msg="Correct! +10 points and "+step+" step"+(step>1?"s":"")+" forward.";
+  if(t.pos===N-1){t.pts+=30;msg+=" Finish reached: +30 bonus!"}
+  $("fb").style.color="var(--ok)";$("fb").textContent=msg;
+  drawBoard();
+  if(t.pos===N-1){setTimeout(function(){finish(t.n+" reached the finish.")},1600);return}
+ }else{
+  bs[i].classList.add("wrong");
+  $("fb").style.color="var(--bad)";$("fb").textContent="Not quite. No points this turn.";
+ }
+ $("nx").classList.remove("hide");
+}
+$("nx").onclick=function(){qi++;turn=(turn+1)%teams.length;nextQ()};
+function finish(why){
+ if(done)return;done=true;clearInterval(iv);
+ var s=teams.slice().sort(function(a,b){return b.pts-a.pts});
+ var tie=s.length>1&&s[0].pts===s[1].pts;
+ $("win").textContent=tie?"It’s a tie!":s[0].n+" wins!";
+ $("why").textContent=why;
+ $("fin").innerHTML=s.map(function(t){return '<div class="row" style="justify-content:space-between;padding:6px 0"><span><span class="dot" style="background:'+t.c+'"></span> '+esc(t.n)+'</span><b>'+t.pts+' pts</b></div>'}).join("");
+ show("end");
+}
+$("again").onclick=function(){show("setup");renderTeams()};
+renderTeams();
+</script>
+</body>
+</html>
